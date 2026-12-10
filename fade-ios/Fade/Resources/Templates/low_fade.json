@@ -1,0 +1,269 @@
+{
+ "schema_version": 1,
+ "id": "low_fade",
+ "name": "Low Fade",
+ "summary": "Skin-tight just above the ears, blended up into the sides.",
+ "difficulty": "advanced",
+ "estimated_minutes": 40,
+ "version": 1,
+ "steps": [
+  {
+   "id": "sides_left",
+   "title": "Left side",
+   "zone": "left_side",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_left_side",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Bulk the side with a #2 up to the round of the head.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "sides_right",
+   "title": "Right side",
+   "zone": "right_side",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_right_side",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Match the left.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "back",
+   "title": "Back",
+   "zone": "back",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_back",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Chin down, push up, flick out.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "guide_left",
+   "title": "Guideline left",
+   "zone": "left_ear",
+   "guard": "0",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_left_ear",
+    "guard_0",
+    "set_guideline"
+   ],
+   "tip": "Set a low guideline about one finger above the ear. Keep it level.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "guide_right",
+   "title": "Guideline right",
+   "zone": "right_ear",
+   "guard": "0",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_right_ear",
+    "guard_0",
+    "set_guideline"
+   ],
+   "tip": "Match the left guideline height exactly.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "guide_neck",
+   "title": "Guideline back",
+   "zone": "neckline",
+   "guard": "0",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_neckline",
+    "guard_0",
+    "set_guideline"
+   ],
+   "tip": "Connect the guideline around the back. Keep it level.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "blend1_left",
+   "title": "Blend #1 left",
+   "zone": "left_side",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_left_side",
+    "guard_1",
+    "blend_line",
+    "flick_out"
+   ],
+   "tip": "Go half an inch above the guideline and flick out.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "blend1_right",
+   "title": "Blend #1 right",
+   "zone": "right_side",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_right_side",
+    "guard_1",
+    "blend_line",
+    "flick_out"
+   ],
+   "tip": "Same height on the right.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "blend1_back",
+   "title": "Blend #1 back",
+   "zone": "back",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_back",
+    "guard_1",
+    "blend_line",
+    "flick_out"
+   ],
+   "tip": "Blend around the back.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "blend_half",
+   "title": "Half-guard blend",
+   "zone": "back",
+   "guard": "0.5",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_back",
+    "guard_0_5",
+    "blend_line",
+    "lever_open"
+   ],
+   "tip": "Erase the guideline with a half guard, lever open.",
+   "done": {
+    "min_coverage": 0.3,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "top",
+   "title": "Top",
+   "zone": "top",
+   "guard": "4",
+   "direction": "front_to_back",
+   "passes": 4,
+   "cues": [
+    "zone_top",
+    "guard_4",
+    "dir_front_to_back"
+   ],
+   "tip": "Leave length on top.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "crown",
+   "title": "Crown",
+   "zone": "crown",
+   "guard": "3",
+   "direction": "any",
+   "passes": 3,
+   "cues": [
+    "zone_crown",
+    "guard_3",
+    "dir_any"
+   ],
+   "tip": "Blend the crown into the top.",
+   "done": {
+    "min_coverage": 0.6,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "neckline",
+   "title": "Neckline",
+   "zone": "neckline",
+   "guard": "trimmer",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_neckline",
+    "guard_trimmer",
+    "taper_neckline"
+   ],
+   "tip": "Clean the neckline with the trimmer.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "check",
+   "title": "Final check",
+   "zone": "back",
+   "guard": "1",
+   "direction": "any",
+   "passes": 1,
+   "cues": [
+    "comb_check",
+    "check_symmetry"
+   ],
+   "tip": "Look for lines from every side.",
+   "done": {
+    "min_coverage": 0.2,
+    "min_passes": 0
+   }
+  }
+ ]
+}

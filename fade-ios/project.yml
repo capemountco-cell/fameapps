@@ -1,0 +1,125 @@
+name: Fade
+options:
+  bundleIdPrefix: app.fade
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+targets:
+  FadeCore:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Fade/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.fade.coach.core
+        PRODUCT_NAME: FadeCore
+        GENERATE_INFOPLIST_FILE: YES
+        DEFINES_MODULE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        BUILD_LIBRARY_FOR_DISTRIBUTION: NO
+
+  Fade:
+    type: application
+    platform: iOS
+    sources:
+      - path: Fade
+        excludes:
+          - "Core"
+          - "Core/**"
+          - "Resources/Templates"
+          - "Resources/Templates/**"
+          - "Resources/Fonts/OFL.txt"
+      - path: Fade/Resources/Templates
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: FadeCore
+        embed: true
+      - sdk: ARKit.framework
+      - sdk: Vision.framework
+      - sdk: MultipeerConnectivity.framework
+      - sdk: PDFKit.framework
+    info:
+      path: Fade/Info.plist
+      properties:
+        CFBundleDisplayName: FADE
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: FADE uses the camera to track the client's head, the headband markers and the clipper tag while you cut. Video is processed on this device and never stored or uploaded.
+        NSMicrophoneUsageDescription: FADE uses the microphone only while you hold the talk button to ask the voice coach a question.
+        NSLocalNetworkUsageDescription: FADE connects your iPad camera and iPhone remote to each other on the local network in two-device mode.
+        NSBonjourServices:
+          - _fade-coach._tcp
+          - _fade-coach._udp
+        UIAppFonts:
+          - Poppins-Regular.ttf
+          - Poppins-Medium.ttf
+          - Poppins-SemiBold.ttf
+          - Poppins-Bold.ttf
+          - Poppins-ExtraBold.ttf
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities:
+          - arm64
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.fade.coach
+        PRODUCT_NAME: Fade
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        SUPPORTS_MACCATALYST: NO
+
+  FadeCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: FadeCoreTests
+    dependencies:
+      - target: FadeCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.fade.coach.core-tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  Fade:
+    build:
+      targets:
+        Fade: all
+        FadeCore: all
+        FadeCoreTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - FadeCore
+      targets:
+        - FadeCoreTests
+    run:
+      config: Debug
+    archive:
+      config: Release

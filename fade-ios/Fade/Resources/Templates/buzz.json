@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "id": "buzz",
+ "name": "Buzz",
+ "summary": "One guard all over. The easiest cut to learn the motion on.",
+ "difficulty": "beginner",
+ "estimated_minutes": 15,
+ "version": 1,
+ "steps": [
+  {
+   "id": "top",
+   "title": "Top",
+   "zone": "top",
+   "guard": "3",
+   "direction": "front_to_back",
+   "passes": 4,
+   "cues": [
+    "zone_top",
+    "guard_3",
+    "dir_front_to_back"
+   ],
+   "tip": "Start at the hairline and push straight back in overlapping rows.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "crown",
+   "title": "Crown",
+   "zone": "crown",
+   "guard": "3",
+   "direction": "any",
+   "passes": 3,
+   "cues": [
+    "zone_crown",
+    "guard_3",
+    "dir_any"
+   ],
+   "tip": "Hair grows in a swirl here. Go in several directions until nothing sticks up.",
+   "done": {
+    "min_coverage": 0.6,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "left_side",
+   "title": "Left side",
+   "zone": "left_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_left_side",
+    "guard_3",
+    "dir_up"
+   ],
+   "tip": "Keep the guard flat against the head and push upward.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "right_side",
+   "title": "Right side",
+   "zone": "right_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_right_side",
+    "guard_3",
+    "dir_up"
+   ],
+   "tip": "Mirror the left side. Same angle, same pressure.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "back",
+   "title": "Back",
+   "zone": "back",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_back",
+    "guard_3",
+    "dir_up"
+   ],
+   "tip": "Ask for chin to chest. Push from the nape up to the crown.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "left_ear",
+   "title": "Left ear",
+   "zone": "left_ear",
+   "guard": "3",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_left_ear",
+    "guard_3",
+    "dir_any"
+   ],
+   "tip": "Fold the ear down with your free hand. Small strokes.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "right_ear",
+   "title": "Right ear",
+   "zone": "right_ear",
+   "guard": "3",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_right_ear",
+    "guard_3",
+    "dir_any"
+   ],
+   "tip": "Fold the ear down. Small strokes, tip of the blade.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "neckline",
+   "title": "Neckline",
+   "zone": "neckline",
+   "guard": "trimmer",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_neckline",
+    "guard_trimmer",
+    "taper_neckline"
+   ],
+   "tip": "Clean the stray hairs below the natural line. Don't push the line up.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  }
+ ]
+}

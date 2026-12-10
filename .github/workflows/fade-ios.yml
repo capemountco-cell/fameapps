@@ -1,0 +1,98 @@
+name: FADE iOS
+
+on:
+  push:
+    branches: ["claude/fade-ios-haircut-coach-nf1566", "main"]
+    paths: ["fade-ios/**", ".github/workflows/fade-ios.yml"]
+  pull_request:
+    paths: ["fade-ios/**", ".github/workflows/fade-ios.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: fade-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: fade-ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate templates against JSON Schema
+        run: |
+          python3 -m pip install --quiet --break-system-packages jsonschema || python3 -m pip install --quiet jsonschema
+          python3 scripts/validate_templates.py
+
+      - name: Xcode version
+        run: |
+          ls -d /Applications/Xcode*.app
+          LATEST=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$LATEST" ]; then sudo xcode-select -s "$LATEST"; fi
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Unit tests (simulator)
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          for rt in sorted(d, reverse=True):
+              if 'iOS' not in rt: continue
+              for dev in d[rt]:
+                  if dev['name'].startswith('iPhone'):
+                      print(dev['udid']); sys.exit()
+          ")
+          echo "Simulator: $UDID"
+          set +e
+          xcodebuild test -project Fade.xcodeproj -scheme Fade \
+            -destination "id=$UDID" -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO > test.log 2>&1
+          STATUS=$?
+          grep -E "^Test Case|^Test Suite|Executed" test.log | tail -150
+          grep -E "error:|: failed|\(failed\)" test.log | sort -u | head -60 | while read -r line; do echo "::error::$line"; done
+          tail -30 test.log
+          exit $STATUS
+
+      - name: Build unsigned Release .ipa
+        run: |
+          set +e
+          xcodebuild -project Fade.xcodeproj -scheme Fade -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1
+          STATUS=$?
+          grep -E "error:" build.log | sort -u | head -60 | while read -r line; do echo "::error::$line"; done
+          tail -20 build.log
+          [ "$STATUS" = "0" ] || exit $STATUS
+          set -e
+          APP=build/Build/Products/Release-iphoneos/Fade.app
+          test -d "$APP"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload FADE.ipa
+          ls -la FADE.ipa
+          unzip -l FADE.ipa | head -20
+
+      - name: Upload .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: FADE-ipa
+          path: fade-ios/FADE.ipa
+          if-no-files-found: error
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            fade-ios/test.log
+            fade-ios/build.log
+          if-no-files-found: ignore

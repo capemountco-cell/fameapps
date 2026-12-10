@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "id": "neckline_cleanup",
+ "name": "Neckline Cleanup",
+ "summary": "Tidy the neckline and around the ears between cuts.",
+ "difficulty": "beginner",
+ "estimated_minutes": 8,
+ "version": 1,
+ "steps": [
+  {
+   "id": "left_ear",
+   "title": "Left ear",
+   "zone": "left_ear",
+   "guard": "trimmer",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_left_ear",
+    "guard_trimmer",
+    "dir_any"
+   ],
+   "tip": "Fold the ear down and outline it.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "right_ear",
+   "title": "Right ear",
+   "zone": "right_ear",
+   "guard": "trimmer",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_right_ear",
+    "guard_trimmer",
+    "dir_any"
+   ],
+   "tip": "Outline the right ear the same way.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "neckline",
+   "title": "Neckline",
+   "zone": "neckline",
+   "guard": "trimmer",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_neckline",
+    "guard_trimmer",
+    "taper_neckline"
+   ],
+   "tip": "Chin to chest. Clean below the natural line only.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 2
+   }
+  }
+ ]
+}
