@@ -28,9 +28,6 @@ struct AppSettings: Codable, Equatable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    enum AuthState: Equatable { case signedOut, signedIn(email: String) }
-
-    @Published var auth: AuthState = .signedOut
     @Published var clients: [ClientProfile] = []
     @Published var sessions: [SessionRecord] = []
     @Published var templates: [CutTemplate] = []
@@ -52,7 +49,6 @@ final class AppModel: ObservableObject {
         loadTemplates()
         clients = store.loadClients().sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         sessions = store.loadSessions()
-        if let s = api.session { auth = .signedIn(email: s.email) }
     }
 
     // MARK: Templates
@@ -77,42 +73,17 @@ final class AppModel: ObservableObject {
         templateErrors = errs
     }
 
-    // MARK: Auth
-
-    func sendCode(email: String) async throws {
-        try await api.sendCode(email: email.trimmingCharacters(in: .whitespaces).lowercased())
-    }
-
-    func verify(email: String, code: String) async throws {
-        let s = try await api.verify(email: email.trimmingCharacters(in: .whitespaces).lowercased(), code: code)
-        auth = .signedIn(email: s.email)
-        await SyncEngine.shared.enqueue(.upsertProfile(s.userID))
-        await refreshFromServer()
-    }
-
-    func signOut() async {
-        await api.signOut()
-        await SyncEngine.shared.clear()
-        store.wipe()
-        clients = []
-        sessions = []
-        auth = .signedOut
-    }
-
     // MARK: Sync
 
     func sync() async {
-        if case .signedOut = auth { return }
         pendingUploads = await SyncEngine.shared.flush()
         syncError = await SyncEngine.shared.lastError
-        if api.session == nil { auth = .signedOut }
         if pendingUploads == 0 { lastSync = Date() }
     }
 
     /// Uploads anything pending, then merges server data into the local cache.
     func refreshFromServer() async {
         await sync()
-        guard api.session != nil else { return }
         do {
             let remoteClients: [ClientProfile] = try await api.select("fade_clients", query: [
                 URLQueryItem(name: "select", value: "id,name,hair_type,notes,created_at,updated_at"),
@@ -139,7 +110,6 @@ final class AppModel: ObservableObject {
             lastSync = Date()
         } catch {
             syncError = error.localizedDescription
-            if api.session == nil { auth = .signedOut }
         }
     }
 

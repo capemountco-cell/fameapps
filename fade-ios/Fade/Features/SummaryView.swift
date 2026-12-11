@@ -154,7 +154,7 @@ struct HistoryView: View {
                     }
                 }
                 ForEach(app.sessions) { s in
-                    Button { selected = s } label: { SessionRow(session: s) }.buttonStyle(.plain)
+                    Button { selected = s } label: { SessionListRow(session: s) }.buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, Theme.gutter)
@@ -176,7 +176,7 @@ struct HistoryView: View {
     }
 }
 
-struct SessionRow: View {
+struct SessionListRow: View {
     let session: SessionRecord
     var body: some View {
         Card(padding: 16) {

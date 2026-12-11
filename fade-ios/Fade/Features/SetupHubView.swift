@@ -7,7 +7,6 @@ struct SetupHubView: View {
     @EnvironmentObject var cues: CueLibrary
     @State private var showSheet = false
     @State private var remote = false
-    @State private var confirmSignOut = false
 
     var body: some View {
         ScrollView {
@@ -81,18 +80,13 @@ struct SetupHubView: View {
 
                 Card {
                     VStack(alignment: .leading, spacing: 12) {
-                        Label("Account", systemImage: "person.crop.circle").font(FadeFont.headline)
-                        if case .signedIn(let email) = app.auth {
-                            Text(email).font(FadeFont.body).foregroundStyle(Theme.textSecondary)
-                        }
+                        Label("Sync", systemImage: "arrow.triangle.2.circlepath").font(FadeFont.headline)
+                        Text("No sign-in: everyone using FADE shares the same clients and sessions.")
+                            .font(FadeFont.caption).foregroundStyle(Theme.textSecondary)
                         if let e = app.syncError { Text("Last sync problem: \(e)").font(FadeFont.caption).foregroundStyle(Theme.warning) }
                         if let d = app.lastSync { Text("Last synced \(d.formatted(.relative(presentation: .named)))").font(FadeFont.caption).foregroundStyle(Theme.textSecondary) }
-                        Button("Sign out") { confirmSignOut = true }
+                        Button("Sync now") { Task { await app.refreshFromServer() } }
                             .buttonStyle(FadeButtonStyle(kind: .glass, height: 54))
-                            .confirmationDialog(app.pendingUploads > 0 ? "\(app.pendingUploads) changes haven't uploaded yet and will be lost." : "Sign out of FADE?",
-                                                isPresented: $confirmSignOut, titleVisibility: .visible) {
-                                Button("Sign out", role: .destructive) { Task { await app.signOut() } }
-                            }
                     }
                 }
                 Text("FADE \(AppConfig.appVersion) · No video is ever stored or uploaded.")

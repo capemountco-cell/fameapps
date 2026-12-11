@@ -38,15 +38,11 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const eleven = Deno.env.get("ELEVENLABS_API_KEY");
 
-  // Signed-in users only.
-  const authHeader = req.headers.get("Authorization") ?? "";
-  const userClient = createClient(url, anon, { global: { headers: { Authorization: authHeader } } });
-  const { data: userData, error: userErr } = await userClient.auth.getUser();
-  if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
+  // Internal MVP: no sign-in. The function gateway (verify_jwt) still
+  // requires the project's anon key, which the app ships with.
 
   let body: { voice?: string; cues?: { id: string; text: string }[] };
   try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }

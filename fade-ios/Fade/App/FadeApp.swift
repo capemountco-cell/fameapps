@@ -50,12 +50,7 @@ struct RootView: View {
     @EnvironmentObject var app: AppModel
 
     var body: some View {
-        switch app.auth {
-        case .signedOut:
-            SignInView()
-        case .signedIn:
-            MainTabs()
-        }
+        MainTabs()
     }
 }
 
@@ -80,12 +75,12 @@ struct MainTabs: View {
 extension AppModel {
     /// Launch work: sync data and get cue audio into memory.
     func prepare() async {
-        if case .signedIn = auth { await refreshFromServer() }
+        await refreshFromServer()
         await prepareAudio()
     }
 
     func prepareAudio() async {
-        if case .signedIn = auth, !cueLibrary.isComplete { await cueLibrary.syncFromServer() }
+        if !cueLibrary.isComplete { await cueLibrary.syncFromServer() }
         let buffers = await cueLibrary.loadBuffers(format: AudioEngine.shared.cueFormat)
         AudioEngine.shared.setBuffers(buffers)
     }

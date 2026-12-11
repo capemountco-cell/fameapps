@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: fade-ios
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate templates against JSON Schema
         run: |
@@ -54,10 +54,13 @@ jobs:
           set +e
           xcodebuild test -project Fade.xcodeproj -scheme Fade \
             -destination "id=$UDID" -resultBundlePath TestResults.xcresult \
+            -IDEBuildingContinueBuildingAfterErrors=YES \
             CODE_SIGNING_ALLOWED=NO > test.log 2>&1
           STATUS=$?
           grep -E "^Test Case|^Test Suite|Executed" test.log | tail -150
           grep -E "error:|: failed|\(failed\)" test.log | sort -u | head -60 | while read -r line; do echo "::error::$line"; done
+          echo "---- error context ----"
+          grep -E -A4 "^/.*: error:" test.log | head -400
           tail -30 test.log
           exit $STATUS
 
@@ -66,10 +69,13 @@ jobs:
           set +e
           xcodebuild -project Fade.xcodeproj -scheme Fade -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            -IDEBuildingContinueBuildingAfterErrors=YES \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build > build.log 2>&1
           STATUS=$?
           grep -E "error:" build.log | sort -u | head -60 | while read -r line; do echo "::error::$line"; done
+          echo "---- error context ----"
+          grep -E -A4 "^/.*: error:" build.log | head -400
           tail -20 build.log
           [ "$STATUS" = "0" ] || exit $STATUS
           set -e
@@ -81,7 +87,7 @@ jobs:
           unzip -l FADE.ipa | head -20
 
       - name: Upload .ipa
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: FADE-ipa
           path: fade-ios/FADE.ipa
@@ -89,7 +95,7 @@ jobs:
 
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: logs
           path: |

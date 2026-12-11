@@ -44,7 +44,7 @@ final class CueLibrary: ObservableObject {
 
     /// Fetches the manifest and downloads any missing cue files.
     func syncFromServer() async {
-        guard !isSyncing, SupabaseService.shared.session != nil else { return }
+        guard !isSyncing else { return }
         isSyncing = true
         defer { isSyncing = false; recount() }
         status = "Downloading voice cues…"

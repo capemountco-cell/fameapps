@@ -1,10 +1,8 @@
 // fade-realtime-token: mints a short-lived OpenAI Realtime client secret for a
-// signed-in FADE user. The OpenAI API key stays here; the iOS app only ever
+// FADE app. The OpenAI API key stays here; the iOS app only ever
 // sees the ephemeral secret, which it uses to open the Realtime WebSocket.
 //
 // POST {} -> { value, expires_at, model, max_session_seconds }
-
-import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const MODEL = "gpt-realtime";
 const MAX_SESSION_SECONDS = 20 * 60;
@@ -40,15 +38,11 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  const url = Deno.env.get("SUPABASE_URL")!;
-  const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
   const openai = Deno.env.get("OPENAI_API_KEY");
   if (!openai) return json({ error: "not_configured" }, 503);
 
-  const authHeader = req.headers.get("Authorization") ?? "";
-  const userClient = createClient(url, anon, { global: { headers: { Authorization: authHeader } } });
-  const { data: userData, error: userErr } = await userClient.auth.getUser();
-  if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
+  // Internal MVP: no sign-in. The function gateway (verify_jwt) still
+  // requires the project's anon key, which the app ships with.
 
   const r = await fetch("https://api.openai.com/v1/realtime/client_secrets", {
     method: "POST",

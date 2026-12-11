@@ -106,15 +106,6 @@ struct FeedbackRow: Codable {
     }
 }
 
-struct ProfileRow: Codable {
-    var id: String
-    var displayName: String?
-    enum CodingKeys: String, CodingKey {
-        case id
-        case displayName = "display_name"
-    }
-}
-
 // MARK: - Local persistence
 
 /// On-device JSON store. Everything is written here first so a session is
@@ -182,28 +173,18 @@ final class LocalStore: @unchecked Sendable {
         return d
     }
 
-    func wipe() {
-        queue.sync {
-            try? FileManager.default.removeItem(at: url("clients.json"))
-            try? FileManager.default.removeItem(at: url("outbox.json"))
-            try? FileManager.default.removeItem(at: url("sessions"))
-            try? FileManager.default.createDirectory(at: url("sessions"), withIntermediateDirectories: true)
-        }
-    }
 }
 
 enum SyncOp: Codable, Equatable {
     case upsertClient(UUID)
     case deleteClient(UUID)
     case upsertSession(UUID)
-    case upsertProfile(String)
 
     var key: String {
         switch self {
         case .upsertClient(let id): return "c:\(id)"
         case .deleteClient(let id): return "d:\(id)"
         case .upsertSession(let id): return "s:\(id)"
-        case .upsertProfile(let id): return "p:\(id)"
         }
     }
 }
@@ -230,7 +211,7 @@ actor SyncEngine {
     /// Returns the number of operations still pending.
     @discardableResult
     func flush() async -> Int {
-        guard !flushing, api.session != nil else { return ops.count }
+        guard !flushing else { return ops.count }
         flushing = true
         defer { flushing = false }
         while let op = ops.first {
@@ -249,8 +230,6 @@ actor SyncEngine {
 
     private func perform(_ op: SyncOp) async throws {
         switch op {
-        case .upsertProfile(let id):
-            try await api.upsert("fade_profiles", [ProfileRow(id: id, displayName: nil)], onConflict: "id", ignoreDuplicates: true)
         case .upsertClient(let id):
             guard let c = store.loadClients().first(where: { $0.id == id }) else { return }
             try await api.upsert("fade_clients", [c], onConflict: "id")
@@ -283,8 +262,4 @@ actor SyncEngine {
         }
     }
 
-    func clear() {
-        ops = []
-        store.saveOutbox(ops)
-    }
 }

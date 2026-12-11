@@ -1,5 +1,4 @@
 import Foundation
-import Security
 
 enum AppConfig {
     /// Public project URL and anon key (safe to ship; RLS protects data).
@@ -15,17 +14,8 @@ enum AppConfig {
     }
 }
 
-struct AuthSession: Codable, Equatable {
-    var accessToken: String
-    var refreshToken: String
-    var expiresAt: Date
-    var userID: String
-    var email: String
-}
-
 enum SupabaseError: LocalizedError {
     case http(Int, String)
-    case notSignedIn
     case decoding(String)
 
     var errorDescription: String? {
@@ -33,16 +23,10 @@ enum SupabaseError: LocalizedError {
         case .http(let code, let body):
             if let msg = Self.message(from: body) { return msg }
             return "Server error \(code)."
-        case .notSignedIn: return "You're signed out. Sign in again."
         case .decoding(let s): return "Unexpected response: \(s)"
         }
     }
 
-    var isAuthError: Bool {
-        if case .http(let c, _) = self { return c == 401 || c == 403 }
-        if case .notSignedIn = self { return true }
-        return false
-    }
 
     static func message(from body: String) -> String? {
         guard let d = body.data(using: .utf8),
@@ -51,119 +35,24 @@ enum SupabaseError: LocalizedError {
     }
 }
 
-/// Small hand-written Supabase client: GoTrue email OTP auth, PostgREST and
-/// Edge Functions. No third-party dependencies.
+/// Small hand-written Supabase client: PostgREST and Edge Functions.
+/// Internal MVP: no sign-in; every request uses the public anon key and the
+/// fade_ tables allow the anon role. No third-party dependencies.
 final class SupabaseService: @unchecked Sendable {
     static let shared = SupabaseService()
 
     private let base = AppConfig.supabaseURL
     private let anon = AppConfig.supabaseAnonKey
-    private let urlSession: URLSession
-    private let lock = NSLock()
-    private var _session: AuthSession?
-    private var refreshTask: Task<AuthSession, Error>?
-
-    var session: AuthSession? {
-        lock.lock(); defer { lock.unlock() }
-        return _session
-    }
-
-    init() {
+    private let urlSession: URLSession = {
         let cfg = URLSessionConfiguration.default
         cfg.timeoutIntervalForRequest = 20
         cfg.waitsForConnectivity = false
-        urlSession = URLSession(configuration: cfg)
-        _session = Keychain.load()
-    }
-
-    private func setSession(_ s: AuthSession?) {
-        lock.lock(); _session = s; lock.unlock()
-        if let s { Keychain.save(s) } else { Keychain.delete() }
-    }
-
-    // MARK: Auth (email one-time code)
-
-    func sendCode(email: String) async throws {
-        var req = request(path: "auth/v1/otp", method: "POST", auth: false)
-        req.httpBody = try JSONSerialization.data(withJSONObject: ["email": email, "create_user": true] as [String: Any])
-        _ = try await send(req)
-    }
-
-    func verify(email: String, code: String) async throws -> AuthSession {
-        var req = request(path: "auth/v1/verify", method: "POST", auth: false)
-        req.httpBody = try JSONSerialization.data(withJSONObject: ["type": "email", "email": email, "token": code])
-        let data = try await send(req)
-        let s = try parseSession(data, fallbackEmail: email)
-        setSession(s)
-        return s
-    }
-
-    func signOut() async {
-        if session != nil {
-            let req = request(path: "auth/v1/logout", method: "POST", auth: true)
-            _ = try? await send(req)
-        }
-        setSession(nil)
-    }
-
-    private func parseSession(_ data: Data, fallbackEmail: String) throws -> AuthSession {
-        guard let j = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let access = j["access_token"] as? String,
-              let refresh = j["refresh_token"] as? String else {
-            throw SupabaseError.decoding(String(data: data, encoding: .utf8) ?? "")
-        }
-        let expiresIn = (j["expires_in"] as? Double) ?? 3600
-        let user = j["user"] as? [String: Any]
-        return AuthSession(accessToken: access, refreshToken: refresh,
-                           expiresAt: Date().addingTimeInterval(expiresIn - 60),
-                           userID: user?["id"] as? String ?? "",
-                           email: user?["email"] as? String ?? fallbackEmail)
-    }
-
-    /// A valid access token, refreshing it if it is about to expire.
-    func validSession() async throws -> AuthSession {
-        guard let s = session else { throw SupabaseError.notSignedIn }
-        if s.expiresAt > Date() { return s }
-        return try await refresh()
-    }
-
-    @discardableResult
-    func refresh() async throws -> AuthSession {
-        if let t = lockRead({ refreshTask }) { return try await t.value }
-        guard let current = session else { throw SupabaseError.notSignedIn }
-        let task = Task<AuthSession, Error> {
-            var req = self.request(path: "auth/v1/token", method: "POST", auth: false, query: [URLQueryItem(name: "grant_type", value: "refresh_token")])
-            req.httpBody = try JSONSerialization.data(withJSONObject: ["refresh_token": current.refreshToken])
-            do {
-                let data = try await self.send(req)
-                let s = try self.parseSession(data, fallbackEmail: current.email)
-                self.setSession(s)
-                return s
-            } catch let e as SupabaseError {
-                if case .http(let c, _) = e, (400...403).contains(c) {
-                    self.setSession(nil)
-                    throw SupabaseError.notSignedIn
-                }
-                throw e
-            }
-        }
-        setRefreshTask(task)
-        defer { setRefreshTask(nil) }
-        return try await task.value
-    }
-
-    private func setRefreshTask(_ t: Task<AuthSession, Error>?) {
-        lock.lock(); refreshTask = t; lock.unlock()
-    }
-
-    private func lockRead<T>(_ f: () -> T) -> T {
-        lock.lock(); defer { lock.unlock() }
-        return f()
-    }
+        return URLSession(configuration: cfg)
+    }()
 
     // MARK: REST / Functions
 
-    func request(path: String, method: String, auth: Bool, query: [URLQueryItem] = [], token: String? = nil) -> URLRequest {
+    func request(path: String, method: String, query: [URLQueryItem] = []) -> URLRequest {
         var comps = URLComponents(url: base.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
         if !query.isEmpty { comps.queryItems = query }
         var req = URLRequest(url: comps.url!)
@@ -171,8 +60,7 @@ final class SupabaseService: @unchecked Sendable {
         req.setValue(anon, forHTTPHeaderField: "apikey")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        if let token { req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-        else if !auth { req.setValue("Bearer \(anon)", forHTTPHeaderField: "Authorization") }
+        req.setValue("Bearer \(anon)", forHTTPHeaderField: "Authorization")
         return req
     }
 
@@ -186,20 +74,11 @@ final class SupabaseService: @unchecked Sendable {
         return data
     }
 
-    /// Sends an authenticated request, refreshing the token once on 401.
     func authed(path: String, method: String, query: [URLQueryItem] = [], body: Data? = nil, headers: [String: String] = [:]) async throws -> Data {
-        var s = try await validSession()
-        for attempt in 0..<2 {
-            var req = request(path: path, method: method, auth: true, query: query, token: s.accessToken)
-            req.httpBody = body
-            for (k, v) in headers { req.setValue(v, forHTTPHeaderField: k) }
-            do {
-                return try await send(req)
-            } catch let e as SupabaseError where e.isAuthError && attempt == 0 {
-                s = try await refresh()
-            }
-        }
-        throw SupabaseError.notSignedIn
+        var req = request(path: path, method: method, query: query)
+        req.httpBody = body
+        for (k, v) in headers { req.setValue(v, forHTTPHeaderField: k) }
+        return try await send(req)
     }
 
     static let encoder: JSONEncoder = {
@@ -265,34 +144,4 @@ extension ISO8601DateFormatter {
         f.formatOptions = [.withInternetDateTime]
         return f
     }()
-}
-
-/// Stores the auth session in the Keychain (this device only).
-enum Keychain {
-    private static let service = "app.fade.coach.session"
-
-    static func save(_ s: AuthSession) {
-        guard let data = try? JSONEncoder().encode(s) else { return }
-        delete()
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                kSecAttrService as String: service,
-                                kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-                                kSecValueData as String: data]
-        SecItemAdd(q as CFDictionary, nil)
-    }
-
-    static func load() -> AuthSession? {
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                kSecAttrService as String: service,
-                                kSecReturnData as String: true,
-                                kSecMatchLimit as String: kSecMatchLimitOne]
-        var out: CFTypeRef?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
-        return try? JSONDecoder().decode(AuthSession.self, from: d)
-    }
-
-    static func delete() {
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service]
-        SecItemDelete(q as CFDictionary)
-    }
 }
