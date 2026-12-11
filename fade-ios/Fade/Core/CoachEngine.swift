@@ -314,6 +314,18 @@ public struct CoachEngine: Sendable {
         }
     }
 
+    private mutating func passCompleted(_ s: TemplateStep) -> [CoachEffect] {
+        steps[stepIndex].passes = passCounter.passes
+        coverage.setPasses(coverage[s.zone].passes + 1, for: s.zone)
+        var out = [event("pass", "pass", zone: s.zone, payload: ["count": String(passCounter.passes)])]
+        if !stepComplete[stepIndex] {
+            let left = s.passes - passCounter.passes
+            if left == 2 { out += cue("two_passes_left", .progress) }
+            if left == 1 { out += cue("one_pass_left", .progress) }
+        }
+        return out
+    }
+
     private mutating func finishSession() -> [CoachEffect] {
         phase = .finished
         var out = cue("session_complete", .critical, interrupt: true)
@@ -363,18 +375,10 @@ public struct CoachEngine: Sendable {
             }
 
             // 4. Pass counting for the current step
-            if passCounter.update(t: o.t, position: p, zone: zone) {
-                steps[stepIndex].passes = passCounter.passes
-                coverage.setPasses(coverage[s.zone].passes + 1, for: s.zone)
-                out.append(event("pass", "pass", zone: s.zone, payload: ["count": String(passCounter.passes)]))
-                if !stepComplete[stepIndex] {
-                    let left = s.passes - passCounter.passes
-                    if left == 2 { out += cue("two_passes_left", .progress) }
-                    if left == 1 { out += cue("one_pass_left", .progress) }
-                }
-            }
+            if passCounter.update(t: o.t, position: p, zone: zone) { out += passCompleted(s) }
         } else {
-            _ = passCounter.update(t: o.t, position: nil, zone: nil)
+            // A stroke usually ends when the clipper leaves view: count it here too.
+            if passCounter.update(t: o.t, position: nil, zone: nil) { out += passCompleted(s) }
             wasNearEar = nil
             let seen = lastClipperSeenAt ?? startedAt
             if o.t - seen > Self.trackingLostAfter, !trackingLostAnnounced, o.headPose != nil {
