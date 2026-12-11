@@ -36,6 +36,7 @@ struct FadeApp: App {
             RootView()
                 .environmentObject(app)
                 .environmentObject(app.cueLibrary)
+                .environmentObject(app.videos)
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
                 .task { await app.prepare() }
@@ -50,7 +51,14 @@ struct RootView: View {
     @EnvironmentObject var app: AppModel
 
     var body: some View {
-        MainTabs()
+        Group {
+            if app.settings.proMode {
+                MainTabs()
+            } else {
+                EasyRootView()
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: app.settings.proMode)
     }
 }
 

@@ -12,8 +12,35 @@ struct AppSettings: Codable, Equatable {
     var handFallback = true
     var cueVolume: Double = 1.0
     var showDebugOverlay = false
+    /// Off (default): the beginner experience. On: the full barber toolkit.
+    var proMode = false
+    /// Beginner mode: hands-free AI guide that listens and talks.
+    var easyLiveGuide = true
+    /// Beginner mode: the guide looks at a camera frame every few seconds.
+    var easyWatchCamera = true
+    /// Beginner mode: quick spoken warnings (hold still, ear, slow down).
+    var easySpokenWarnings = true
 
     static let key = "fade.settings.v1"
+
+    init() {}
+
+    /// Tolerant decoding: settings saved by older builds keep their values and
+    /// new fields get their defaults.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = AppSettings()
+        headbandMarkerMM = try c.decodeIfPresent(Double.self, forKey: .headbandMarkerMM) ?? d.headbandMarkerMM
+        clipperTagMM = try c.decodeIfPresent(Double.self, forKey: .clipperTagMM) ?? d.clipperTagMM
+        thresholds = (try? c.decodeIfPresent(MotionThresholds.self, forKey: .thresholds)) ?? d.thresholds
+        handFallback = try c.decodeIfPresent(Bool.self, forKey: .handFallback) ?? d.handFallback
+        cueVolume = try c.decodeIfPresent(Double.self, forKey: .cueVolume) ?? d.cueVolume
+        showDebugOverlay = try c.decodeIfPresent(Bool.self, forKey: .showDebugOverlay) ?? d.showDebugOverlay
+        proMode = try c.decodeIfPresent(Bool.self, forKey: .proMode) ?? d.proMode
+        easyLiveGuide = try c.decodeIfPresent(Bool.self, forKey: .easyLiveGuide) ?? d.easyLiveGuide
+        easyWatchCamera = try c.decodeIfPresent(Bool.self, forKey: .easyWatchCamera) ?? d.easyWatchCamera
+        easySpokenWarnings = try c.decodeIfPresent(Bool.self, forKey: .easySpokenWarnings) ?? d.easySpokenWarnings
+    }
 
     static func load() -> AppSettings {
         guard let d = UserDefaults.standard.data(forKey: key),
@@ -39,6 +66,10 @@ final class AppModel: ObservableObject {
 
     let catalog: CueCatalog
     let cueLibrary: CueLibrary
+    /// Beginner-mode haircut guides (bundled easy_styles.json).
+    let easyGuide: EasyGuide
+    /// Likeness photos and personalised step videos (beginner mode).
+    let videos = VideoStudio()
     private let api = SupabaseService.shared
     private let store = LocalStore.shared
 
@@ -46,6 +77,8 @@ final class AppModel: ObservableObject {
         let catalogData = Bundle.main.url(forResource: "cues", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         catalog = (catalogData.flatMap { try? CueCatalog.decode($0) }) ?? CueCatalog(version: 1, cues: [])
         cueLibrary = CueLibrary(catalog: catalog)
+        let guideData = Bundle.main.url(forResource: "easy_styles", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
+        easyGuide = (guideData.flatMap { try? EasyGuide.decode($0) }) ?? EasyGuide(version: 1, styles: [])
         loadTemplates()
         clients = store.loadClients().sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         sessions = store.loadSessions()

@@ -57,8 +57,8 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
-        NSCameraUsageDescription: FADE uses the camera to track the client's head, the headband markers and the clipper tag while you cut. Video is processed on this device and never stored or uploaded.
-        NSMicrophoneUsageDescription: FADE uses the microphone only while you hold the talk button to ask the voice coach a question.
+        NSCameraUsageDescription: FADE uses the camera to take the photos for your personal how-to videos, and to follow the haircut while you cut. Live video is never recorded or uploaded.
+        NSMicrophoneUsageDescription: FADE listens while the live guide is on so you can talk to it hands-free while you cut.
         NSLocalNetworkUsageDescription: FADE connects your iPad camera and iPhone remote to each other on the local network in two-device mode.
         NSBonjourServices:
           - _fade-coach._tcp

@@ -19,6 +19,18 @@ struct SetupHubView: View {
                 .padding(.top, 10)
 
                 Card {
+                    Toggle(isOn: $app.settings.proMode) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Pro mode").font(FadeFont.headline)
+                            Text("Barber toolkit with markers and zone tracking. Turn off for the simple step-by-step home haircut guide.")
+                                .font(FadeFont.caption).foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                    .tint(Theme.accent)
+                    .frame(minHeight: 48)
+                }
+
+                Card {
                     VStack(alignment: .leading, spacing: 12) {
                         Label("Marker sheet", systemImage: "qrcode").font(FadeFont.headline)
                         Text("6 headband markers + 1 clipper tag. Print at 100%.").font(FadeFont.body).foregroundStyle(Theme.textSecondary)

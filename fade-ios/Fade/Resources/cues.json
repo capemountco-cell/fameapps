@@ -245,6 +245,26 @@
    "id": "back_step",
    "text": "Going back a step.",
    "category": "session"
+  },
+  {
+   "id": "easy_hold_still",
+   "text": "Ask them to hold still for a second.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_ear",
+   "text": "Careful near the ear. Fold it down and go slow.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_slow",
+   "text": "Nice and slow. Slow pushes cut more evenly.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_done",
+   "text": "That's the last step. Great job! Brush off the loose hair and take a look.",
+   "category": "session"
   }
  ]
 }
