@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "cues": [
+  {
+   "id": "zone_top",
+   "text": "Top of the head.",
+   "category": "step"
+  },
+  {
+   "id": "zone_crown",
+   "text": "Crown. Follow the swirl, short strokes.",
+   "category": "step"
+  },
+  {
+   "id": "zone_left_side",
+   "text": "Left side.",
+   "category": "step"
+  },
+  {
+   "id": "zone_right_side",
+   "text": "Right side.",
+   "category": "step"
+  },
+  {
+   "id": "zone_back",
+   "text": "Back of the head.",
+   "category": "step"
+  },
+  {
+   "id": "zone_left_ear",
+   "text": "Around the left ear. Fold it down and go slow.",
+   "category": "step"
+  },
+  {
+   "id": "zone_right_ear",
+   "text": "Around the right ear. Fold it down and go slow.",
+   "category": "step"
+  },
+  {
+   "id": "zone_neckline",
+   "text": "Neckline. Head down, chin to chest.",
+   "category": "step"
+  },
+  {
+   "id": "guard_0",
+   "text": "Take the guard off.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_0_5",
+   "text": "Half guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_1",
+   "text": "Number one guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_1_5",
+   "text": "One and a half guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_2",
+   "text": "Number two guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_3",
+   "text": "Number three guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_4",
+   "text": "Number four guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_5",
+   "text": "Number five guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_6",
+   "text": "Number six guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_7",
+   "text": "Number seven guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_8",
+   "text": "Number eight guard on.",
+   "category": "guard"
+  },
+  {
+   "id": "guard_trimmer",
+   "text": "Switch to the trimmer.",
+   "category": "guard"
+  },
+  {
+   "id": "dir_up",
+   "text": "Work upward, against the grain.",
+   "category": "step"
+  },
+  {
+   "id": "dir_down",
+   "text": "Work downward, with the grain.",
+   "category": "step"
+  },
+  {
+   "id": "dir_front_to_back",
+   "text": "Go front to back.",
+   "category": "step"
+  },
+  {
+   "id": "dir_back_to_front",
+   "text": "Go back to front.",
+   "category": "step"
+  },
+  {
+   "id": "dir_any",
+   "text": "Any direction. Cover it evenly.",
+   "category": "step"
+  },
+  {
+   "id": "lever_open",
+   "text": "Open the lever.",
+   "category": "step"
+  },
+  {
+   "id": "lever_closed",
+   "text": "Close the lever.",
+   "category": "step"
+  },
+  {
+   "id": "flick_out",
+   "text": "Flick out as you reach the guideline.",
+   "category": "step"
+  },
+  {
+   "id": "set_guideline",
+   "text": "Set your guideline first. Keep it level.",
+   "category": "step"
+  },
+  {
+   "id": "blend_line",
+   "text": "Blend the line so there's no step.",
+   "category": "step"
+  },
+  {
+   "id": "square_neckline",
+   "text": "Square the neckline. Keep it straight.",
+   "category": "step"
+  },
+  {
+   "id": "taper_neckline",
+   "text": "Taper the neckline. Fade it out naturally.",
+   "category": "step"
+  },
+  {
+   "id": "comb_check",
+   "text": "Comb through and check for long spots.",
+   "category": "step"
+  },
+  {
+   "id": "check_symmetry",
+   "text": "Check both sides match.",
+   "category": "step"
+  },
+  {
+   "id": "slow_down",
+   "text": "Slow down.",
+   "category": "alert"
+  },
+  {
+   "id": "ear_zone",
+   "text": "Ear zone. Careful.",
+   "category": "alert"
+  },
+  {
+   "id": "hold_still",
+   "text": "Hold still, please.",
+   "category": "alert"
+  },
+  {
+   "id": "tracking_lost",
+   "text": "I lost the clipper tag. Keep the tag facing the camera.",
+   "category": "alert"
+  },
+  {
+   "id": "zone_not_visible",
+   "text": "I can't see that zone. Turn the chair so I can check it.",
+   "category": "alert"
+  },
+  {
+   "id": "two_passes_left",
+   "text": "Two passes left.",
+   "category": "progress"
+  },
+  {
+   "id": "one_pass_left",
+   "text": "One more pass.",
+   "category": "progress"
+  },
+  {
+   "id": "step_complete",
+   "text": "Zone looks done. Tap next when you're ready.",
+   "category": "progress"
+  },
+  {
+   "id": "step_unverified",
+   "text": "Moving on. I couldn't verify that zone.",
+   "category": "progress"
+  },
+  {
+   "id": "paused",
+   "text": "Paused.",
+   "category": "session"
+  },
+  {
+   "id": "resumed",
+   "text": "Resuming.",
+   "category": "session"
+  },
+  {
+   "id": "calibrated",
+   "text": "All set. Let's start.",
+   "category": "session"
+  },
+  {
+   "id": "session_start",
+   "text": "Let's begin. Ask me anything, just hold the talk button.",
+   "category": "session"
+  },
+  {
+   "id": "session_complete",
+   "text": "That's the last step. Nice work. Brush off and check it in the mirror.",
+   "category": "session"
+  },
+  {
+   "id": "back_step",
+   "text": "Going back a step.",
+   "category": "session"
+  },
+  {
+   "id": "easy_hold_still",
+   "text": "Ask them to hold still for a second.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_ear",
+   "text": "Careful near the ear. Fold it down and go slow.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_slow",
+   "text": "Nice and slow. Slow pushes cut more evenly.",
+   "category": "alert"
+  },
+  {
+   "id": "easy_done",
+   "text": "That's the last step. Great job! Brush off the loose hair and take a look.",
+   "category": "session"
+  }
+ ]
+}

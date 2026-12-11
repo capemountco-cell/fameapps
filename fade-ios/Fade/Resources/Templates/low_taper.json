@@ -1,0 +1,194 @@
+{
+ "schema_version": 1,
+ "id": "low_taper",
+ "name": "Low Taper",
+ "summary": "Short only at the sideburns and neckline. Clean but subtle.",
+ "difficulty": "intermediate",
+ "estimated_minutes": 30,
+ "version": 1,
+ "steps": [
+  {
+   "id": "sides_left",
+   "title": "Left side",
+   "zone": "left_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_left_side",
+    "guard_3",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Bulk the side up to the temple and flick out.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "sides_right",
+   "title": "Right side",
+   "zone": "right_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_right_side",
+    "guard_3",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Match the left side.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "back",
+   "title": "Back",
+   "zone": "back",
+   "guard": "3",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_back",
+    "guard_3",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Chin to chest, then push up and flick out.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "taper_left_ear",
+   "title": "Taper left ear",
+   "zone": "left_ear",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_left_ear",
+    "guard_1",
+    "dir_up"
+   ],
+   "tip": "Only the bottom inch by the sideburn and behind the ear.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 2
+   }
+  },
+  {
+   "id": "taper_right_ear",
+   "title": "Taper right ear",
+   "zone": "right_ear",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_right_ear",
+    "guard_1",
+    "dir_up"
+   ],
+   "tip": "Same height as the left. Check both in the mirror.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 2
+   }
+  },
+  {
+   "id": "taper_neck",
+   "title": "Taper neckline",
+   "zone": "neckline",
+   "guard": "1",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_neckline",
+    "guard_1",
+    "dir_up",
+    "lever_open"
+   ],
+   "tip": "Lever open first, then closed for a shorter edge.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 2
+   }
+  },
+  {
+   "id": "edge_neck",
+   "title": "Edge neckline",
+   "zone": "neckline",
+   "guard": "0.5",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_neckline",
+    "guard_0_5",
+    "taper_neckline"
+   ],
+   "tip": "Just the last few millimetres of the neckline.",
+   "done": {
+    "min_coverage": 0.4,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "top",
+   "title": "Top",
+   "zone": "top",
+   "guard": "4",
+   "direction": "front_to_back",
+   "passes": 4,
+   "cues": [
+    "zone_top",
+    "guard_4",
+    "dir_front_to_back"
+   ],
+   "tip": "Leave length. Overlapping rows front to back.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "crown",
+   "title": "Crown",
+   "zone": "crown",
+   "guard": "4",
+   "direction": "any",
+   "passes": 3,
+   "cues": [
+    "zone_crown",
+    "guard_4",
+    "dir_any"
+   ],
+   "tip": "Work the swirl from several angles.",
+   "done": {
+    "min_coverage": 0.6,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "check",
+   "title": "Final check",
+   "zone": "back",
+   "guard": "3",
+   "direction": "any",
+   "passes": 1,
+   "cues": [
+    "comb_check",
+    "check_symmetry"
+   ],
+   "tip": "Look for lines and blend them.",
+   "done": {
+    "min_coverage": 0.2,
+    "min_passes": 0
+   }
+  }
+ ]
+}

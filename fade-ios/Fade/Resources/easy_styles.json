@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "id": "even_buzz",
+      "name": "All-over buzz",
+      "tagline": "One guard, the whole head. The easiest haircut there is.",
+      "difficulty": "Easiest",
+      "minutes": 15,
+      "symbol": "circle.dotted",
+      "guards": ["4"],
+      "tools": ["Clippers", "Number 4 guard", "Towel or cape", "Comb"],
+      "steps": [
+        {
+          "id": "setup",
+          "title": "Get set up",
+          "say": "Sit them on a chair, towel round the shoulders. Hair should be clean and dry.",
+          "tips": ["Dry hair cuts more evenly with clippers.", "Stand so the top of their head is about chest height.", "A show on a tablet keeps kids still."],
+          "guard": null,
+          "watch_for": "The towel or cape is on and the person is sitting upright.",
+          "video": "The cutter wraps a towel around the shoulders and combs the dry hair flat. The clippers rest in the cutter's hand, switched off, not cutting yet."
+        },
+        {
+          "id": "guard_on",
+          "title": "Click on the #4 guard",
+          "say": "Snap the number 4 guard on firmly. With a guard on, you can't cut too short.",
+          "tips": ["Push it until it clicks. It shouldn't wiggle.", "Switch the clippers on away from their ear, it's loud."],
+          "guard": "4",
+          "watch_for": "A guard is attached to the clippers before they touch the hair.",
+          "video": "Close-up from above: the cutter snaps a plastic number 4 guard onto the clippers, checks it is firm, and switches the clippers on."
+        },
+        {
+          "id": "left_side",
+          "title": "One side: go up",
+          "say": "Start just above the ear at the bottom of the side. Keep the clippers flat on the head and push slowly up.",
+          "tips": ["Flat, not tipped. The guard should touch the head.", "Go slow. Fast pushes leave patches.", "Overlap each stripe a little, like mowing a lawn."],
+          "guard": "4",
+          "watch_for": "Clippers flat against the side of the head and moving slowly upward; not tipped onto the corner.",
+          "video": "The clippers with the guard glide slowly upward on the left side of the head, flat against the scalp, in overlapping stripes from above the ear to where the head curves."
+        },
+        {
+          "id": "right_side",
+          "title": "Other side: same again",
+          "say": "Now the other side. Same thing: bottom to top, slow and flat.",
+          "tips": ["Gently tilt their head away from you to reach.", "Check both sides look the same from the front."],
+          "guard": "4",
+          "watch_for": "Same slow upward strokes on the other side; head tilted slightly away.",
+          "video": "The cutter gently tilts the head and glides the guarded clippers slowly up the right side of the head in overlapping stripes."
+        },
+        {
+          "id": "back",
+          "title": "Back: chin down",
+          "say": "Ask them to tuck their chin to their chest. Go up the back from the neck to the crown, stripe by stripe.",
+          "tips": ["Chin down makes the back flat and easy.", "Start in the middle, then work out to each side."],
+          "guard": "4",
+          "watch_for": "Chin tucked down; strokes go upward from the neck toward the crown.",
+          "video": "The person tucks their chin down. The guarded clippers move slowly up the back of the head from the nape to the crown in overlapping stripes."
+        },
+        {
+          "id": "top",
+          "title": "Top: front to back",
+          "say": "Now the top. Go from the front hairline to the back, then side to side to catch any stragglers.",
+          "tips": ["Going against the way hair grows picks up more.", "Keep the guard flat on top too."],
+          "guard": "4",
+          "watch_for": "Strokes on top go front to back, clippers flat.",
+          "video": "Bird's-eye view of the top of the head: the guarded clippers glide from the front hairline straight back over the top, then side to side."
+        },
+        {
+          "id": "ears",
+          "title": "Around the ears",
+          "say": "Fold the ear down gently with your other hand and go slowly around it. Keep the guard on.",
+          "tips": ["Use just the corner of the guard here.", "Tiny movements. No rush."],
+          "guard": "4",
+          "watch_for": "The ear is folded down with the other hand and the clippers move slowly; the blade stays away from the ear.",
+          "video": "The cutter's free hand gently folds the ear down while the guarded clippers trace slowly around the top of the ear."
+        },
+        {
+          "id": "check",
+          "title": "Check and finish",
+          "say": "Run your fingers through. Anything longer? Go over it again. Then brush off the hair. Done!",
+          "tips": ["Look from the front, both sides and the back.", "Brush loose hair off the neck with a soft brush or towel."],
+          "guard": "4",
+          "watch_for": "Any longer patches left, especially at the crown and behind the ears.",
+          "video": "The cutter runs fingers through the short even hair, makes one more pass over a missed patch at the crown, then brushes the loose hair off the neck."
+        }
+      ]
+    },
+    {
+      "id": "short_sides",
+      "name": "Short sides, longer top",
+      "tagline": "Neat and classic. Three guards, no scissors needed.",
+      "difficulty": "Easy",
+      "minutes": 25,
+      "symbol": "person.crop.circle",
+      "guards": ["2", "3", "5"],
+      "tools": ["Clippers", "Guards #2, #3 and #5", "Towel or cape", "Comb"],
+      "steps": [
+        {
+          "id": "setup",
+          "title": "Get set up",
+          "say": "Sit them on a chair, towel round the shoulders. Clean, dry hair, combed flat.",
+          "tips": ["Lay the three guards out in order: 5, 3, 2.", "Good light from above helps you spot missed bits."],
+          "guard": null,
+          "watch_for": "Towel on, person sitting upright, hair combed.",
+          "video": "The cutter wraps a towel around the shoulders, combs the dry hair flat and lays three clipper guards out on a table."
+        },
+        {
+          "id": "all_over",
+          "title": "#5 over the whole head",
+          "say": "Put on the number 5 guard and go over the whole head, top included. This sets the longest length.",
+          "tips": ["Up the sides and back, front to back on top.", "This is the safety pass: it only takes off a little."],
+          "guard": "5",
+          "watch_for": "Number 5 guard on; covering the whole head with slow flat strokes.",
+          "video": "With a long number 5 guard, the clippers glide over the whole head: up the sides and back, then front to back across the top."
+        },
+        {
+          "id": "find_line",
+          "title": "Find the bend",
+          "say": "Feel where the side of the head curves onto the top. That's your line. The short part stays below it.",
+          "tips": ["It's usually level with the top of the forehead corners.", "Touch both sides so the line matches."],
+          "guard": null,
+          "watch_for": "Clippers away from the head while the line is found.",
+          "video": "The cutter's finger traces the line where the side of the head curves into the top, on both sides and around the back."
+        },
+        {
+          "id": "sides_short",
+          "title": "#2 up to the line",
+          "say": "Switch to the number 2 guard. Go up the sides and back and stop at the bend. Flick out as you get there.",
+          "tips": ["Flick out means tip the clippers away as you reach the line.", "Never go above the line with #2."],
+          "guard": "2",
+          "watch_for": "Number 2 strokes stop at the curve of the head and flick out; never climbing onto the top.",
+          "video": "With a short number 2 guard, the clippers move up the side of the head and flick outward just as they reach the curve, leaving the top longer."
+        },
+        {
+          "id": "blend",
+          "title": "Soften with #3",
+          "say": "Number 3 guard now. Go just over the line with a short scoop: up and out. It hides the step.",
+          "tips": ["Small scooping moves, about a thumb's width.", "Do it all the way round the head."],
+          "guard": "3",
+          "watch_for": "Short scooping strokes just over the line, not long strokes onto the top.",
+          "video": "With a number 3 guard, the clippers make short scooping up-and-out strokes right over the line between the short sides and the longer top."
+        },
+        {
+          "id": "ears",
+          "title": "Around the ears",
+          "say": "Fold each ear down gently and go slowly around it with the number 2 guard.",
+          "tips": ["Use the corner of the guard.", "Keep your free hand protecting the ear."],
+          "guard": "2",
+          "watch_for": "Ear folded down by the free hand; slow small movements; blade away from the ear.",
+          "video": "The cutter's free hand folds the ear down while the clippers with a number 2 guard trace slowly around the top of the ear."
+        },
+        {
+          "id": "neck",
+          "title": "Tidy the neck",
+          "say": "Chin down. With the number 2 guard, go up from the very bottom of the neck so it looks neat.",
+          "tips": ["Keep the guard on. Leave sharp lines to the barber.", "Short upward strokes, flick out."],
+          "guard": "2",
+          "watch_for": "Chin tucked; guard still on; short upward strokes at the bottom of the neck.",
+          "video": "The person tucks their chin. The guarded clippers make short upward strokes along the bottom of the hairline at the back of the neck."
+        },
+        {
+          "id": "check",
+          "title": "Check and finish",
+          "say": "Check both sides match from the front. Fix any longer bits, then brush off the hair. Nice work!",
+          "tips": ["Compare left and right in a mirror.", "A soft brush clears the itchy bits."],
+          "guard": "2",
+          "watch_for": "Both sides even; any missed patches.",
+          "video": "The cutter compares both sides, makes one small pass on a missed patch, then brushes loose hair off the neck and shoulders."
+        }
+      ]
+    },
+    {
+      "id": "tidy_up",
+      "name": "Quick tidy-up",
+      "tagline": "Between haircuts: neat neck and ears in 10 minutes.",
+      "difficulty": "Easiest",
+      "minutes": 10,
+      "symbol": "sparkles",
+      "guards": ["2"],
+      "tools": ["Clippers", "Number 2 guard", "Towel"],
+      "steps": [
+        {
+          "id": "setup",
+          "title": "Get set up",
+          "say": "Towel round the shoulders and put the number 2 guard on. That's all you need.",
+          "tips": ["Dry hair is easiest.", "Good light from behind you."],
+          "guard": "2",
+          "watch_for": "Towel on and a guard on the clippers.",
+          "video": "The cutter wraps a towel around the shoulders and snaps a number 2 guard onto the clippers."
+        },
+        {
+          "id": "ears",
+          "title": "Around the ears",
+          "say": "Fold the ear down and go slowly around it to clear hair sitting on the ear.",
+          "tips": ["Only touch hair that's on or over the ear.", "Small, slow movements."],
+          "guard": "2",
+          "watch_for": "Ear folded down; small slow strokes; blade away from the ear.",
+          "video": "The cutter folds the ear down with one hand and slowly traces the guarded clippers around it, removing stray hair over the ear."
+        },
+        {
+          "id": "neck",
+          "title": "Neaten the neck",
+          "say": "Chin down. Short strokes up from the bottom of the neck, flicking out. Only the fuzzy bits.",
+          "tips": ["Don't go higher than the bottom of the ears.", "Keep the guard on."],
+          "guard": "2",
+          "watch_for": "Strokes stay low on the neck, below the level of the ears.",
+          "video": "The person tucks their chin. The guarded clippers make short upward flicking strokes only at the very bottom of the neck."
+        },
+        {
+          "id": "check",
+          "title": "Check and finish",
+          "say": "Have a look from behind and both sides, then brush off. All done!",
+          "tips": ["If it looks uneven, a light pass evens it out."],
+          "guard": "2",
+          "watch_for": "Even neckline and tidy ears.",
+          "video": "The cutter checks the neat neckline from behind and brushes loose hair off the neck."
+        }
+      ]
+    }
+  ]
+}

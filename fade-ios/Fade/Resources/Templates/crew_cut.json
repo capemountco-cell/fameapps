@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "id": "crew_cut",
+ "name": "Crew Cut",
+ "summary": "Longer on top, short on the back and sides with a soft blend.",
+ "difficulty": "intermediate",
+ "estimated_minutes": 30,
+ "version": 1,
+ "steps": [
+  {
+   "id": "sides_left",
+   "title": "Left side",
+   "zone": "left_side",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_left_side",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Run up to the temple, flicking out as you reach the round of the head.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "sides_right",
+   "title": "Right side",
+   "zone": "right_side",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_right_side",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Same height as the left side. Check it in the mirror.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "back",
+   "title": "Back",
+   "zone": "back",
+   "guard": "2",
+   "direction": "up",
+   "passes": 4,
+   "cues": [
+    "zone_back",
+    "guard_2",
+    "dir_up",
+    "flick_out"
+   ],
+   "tip": "Chin down. Stop below the crown and flick out.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "blend_left",
+   "title": "Blend left",
+   "zone": "left_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_left_side",
+    "guard_3",
+    "blend_line"
+   ],
+   "tip": "Go just above the last line to soften it.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "blend_right",
+   "title": "Blend right",
+   "zone": "right_side",
+   "guard": "3",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_right_side",
+    "guard_3",
+    "blend_line"
+   ],
+   "tip": "Same blend on the right.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "blend_back",
+   "title": "Blend back",
+   "zone": "back",
+   "guard": "3",
+   "direction": "up",
+   "passes": 3,
+   "cues": [
+    "zone_back",
+    "guard_3",
+    "blend_line"
+   ],
+   "tip": "Blend the back to the crown.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "top",
+   "title": "Top",
+   "zone": "top",
+   "guard": "4",
+   "direction": "front_to_back",
+   "passes": 4,
+   "cues": [
+    "zone_top",
+    "guard_4",
+    "dir_front_to_back"
+   ],
+   "tip": "Leave it longer. Push from the front hairline back.",
+   "done": {
+    "min_coverage": 0.7,
+    "min_passes": 4
+   }
+  },
+  {
+   "id": "crown",
+   "title": "Crown",
+   "zone": "crown",
+   "guard": "4",
+   "direction": "any",
+   "passes": 3,
+   "cues": [
+    "zone_crown",
+    "guard_4",
+    "dir_any"
+   ],
+   "tip": "Work the swirl from several angles.",
+   "done": {
+    "min_coverage": 0.6,
+    "min_passes": 3
+   }
+  },
+  {
+   "id": "left_ear",
+   "title": "Left ear",
+   "zone": "left_ear",
+   "guard": "trimmer",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_left_ear",
+    "guard_trimmer",
+    "dir_any"
+   ],
+   "tip": "Outline around the ear with the trimmer. Fold the ear down.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "right_ear",
+   "title": "Right ear",
+   "zone": "right_ear",
+   "guard": "trimmer",
+   "direction": "any",
+   "passes": 2,
+   "cues": [
+    "zone_right_ear",
+    "guard_trimmer",
+    "dir_any"
+   ],
+   "tip": "Outline the right ear.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "neckline",
+   "title": "Neckline",
+   "zone": "neckline",
+   "guard": "trimmer",
+   "direction": "up",
+   "passes": 2,
+   "cues": [
+    "zone_neckline",
+    "guard_trimmer",
+    "taper_neckline"
+   ],
+   "tip": "Taper the neckline. Follow the natural line.",
+   "done": {
+    "min_coverage": 0.5,
+    "min_passes": 1
+   }
+  },
+  {
+   "id": "check",
+   "title": "Final check",
+   "zone": "top",
+   "guard": "4",
+   "direction": "any",
+   "passes": 1,
+   "cues": [
+    "comb_check",
+    "check_symmetry"
+   ],
+   "tip": "Comb against the grain and catch any long hairs.",
+   "done": {
+    "min_coverage": 0.2,
+    "min_passes": 0
+   }
+  }
+ ]
+}
