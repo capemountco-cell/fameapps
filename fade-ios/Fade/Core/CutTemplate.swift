@@ -60,6 +60,18 @@ public struct CutTemplate: Codable, Equatable, Identifiable, Sendable {
     public var version: Int
     public var steps: [TemplateStep]
 
+    public init(schemaVersion: Int, id: String, name: String, summary: String, difficulty: String,
+                estimatedMinutes: Int, version: Int, steps: [TemplateStep]) {
+        self.schemaVersion = schemaVersion
+        self.id = id
+        self.name = name
+        self.summary = summary
+        self.difficulty = difficulty
+        self.estimatedMinutes = estimatedMinutes
+        self.version = version
+        self.steps = steps
+    }
+
     enum CodingKeys: String, CodingKey {
         case schemaVersion = "schema_version"
         case id, name, summary, difficulty

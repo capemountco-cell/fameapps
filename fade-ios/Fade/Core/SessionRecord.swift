@@ -118,21 +118,43 @@ public enum CSVExporter {
 
     public static func row(_ s: SessionRecord) -> [String] {
         let durations = s.steps.map { "\($0.stepID):\(fmt($0.seconds, 1))" }.joined(separator: ";")
-        var r = [s.id.uuidString.lowercased(), iso.string(from: s.startedAt), s.endedAt.map { iso.string(from: $0) } ?? "",
-                 fmt(s.durationSeconds, 1), s.status.rawValue, s.clientName, s.hairType,
-                 s.templateID, String(s.templateVersion), String(s.steps.count),
-                 String(s.steps.filter { $0.outcome == .done }.count),
-                 String(s.steps.filter { $0.outcome == .unverified }.count),
-                 String(s.steps.filter { $0.outcome == .partial }.count),
-                 durations]
+        let ended: String = s.endedAt.map { iso.string(from: $0) } ?? ""
+        let doneCount: Int = s.steps.filter { $0.outcome == .done }.count
+        let unverifiedCount: Int = s.steps.filter { $0.outcome == .unverified }.count
+        let partialCount: Int = s.steps.filter { $0.outcome == .partial }.count
+        var r: [String] = []
+        r.append(s.id.uuidString.lowercased())
+        r.append(iso.string(from: s.startedAt))
+        r.append(ended)
+        r.append(fmt(s.durationSeconds, 1))
+        r.append(s.status.rawValue)
+        r.append(s.clientName)
+        r.append(s.hairType)
+        r.append(s.templateID)
+        r.append(String(s.templateVersion))
+        r.append(String(s.steps.count))
+        r.append(String(doneCount))
+        r.append(String(unverifiedCount))
+        r.append(String(partialCount))
+        r.append(durations)
         for z in zoneColumns {
-            let c = s.coverage[z.rawValue]
-            r += [fmt(c?.fraction ?? 0), c?.state.rawValue ?? ZoneState.notStarted.rawValue]
+            let c: ZoneCoverage? = s.coverage[z.rawValue]
+            r.append(fmt(c?.fraction ?? 0))
+            r.append(c?.state.rawValue ?? ZoneState.notStarted.rawValue)
         }
-        r += [String(s.cueCount), String(s.motionAlertCount), String(s.speedAlertCount), String(s.earAlertCount),
-              String(s.issueCount),
-              s.feedback?.cutterRating.map(String.init) ?? "", s.feedback?.clientRating.map(String.init) ?? "",
-              s.feedback?.notes ?? "", s.trackingMode, s.deviceModel, s.appVersion]
+        let cutter: String = s.feedback?.cutterRating.map { String($0) } ?? ""
+        let client: String = s.feedback?.clientRating.map { String($0) } ?? ""
+        r.append(String(s.cueCount))
+        r.append(String(s.motionAlertCount))
+        r.append(String(s.speedAlertCount))
+        r.append(String(s.earAlertCount))
+        r.append(String(s.issueCount))
+        r.append(cutter)
+        r.append(client)
+        r.append(s.feedback?.notes ?? "")
+        r.append(s.trackingMode)
+        r.append(s.deviceModel)
+        r.append(s.appVersion)
         return r
     }
 
