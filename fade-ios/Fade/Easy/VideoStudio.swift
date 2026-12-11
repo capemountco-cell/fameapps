@@ -211,11 +211,16 @@ final class VideoStudio: ObservableObject {
                 "steps": steps.map { ["id": $0.id, "action": $0.video] },
             ])
             let j = (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
-            if let errs = j["errors"] as? [[String: Any]], !errs.isEmpty {
-                let limit = errs.contains { ($0["detail"] as? String) == "daily_limit" }
-                lastError = limit ? "Daily video limit reached. Try again tomorrow." : "Some videos couldn't start. Tap retry."
+            let started = Set((j["started"] as? [String]) ?? []) .union((j["skipped"] as? [String]) ?? [])
+            let errs = (j["errors"] as? [[String: Any]]) ?? []
+            for s in steps where started.contains(s.id) { videos[Self.key(person, style.id, s.id)] = .rendering }
+            for e in errs {
+                guard let id = e["id"] as? String else { continue }
+                let msg = Self.friendlyStartError(e["detail"] as? String)
+                videos[Self.key(person, style.id, id)] = .failed(msg)
+                lastError = msg
             }
-            for s in steps { videos[Self.key(person, style.id, s.id)] = .rendering }
+            guard !started.isEmpty else { return }
             update(person) { $0.requested[style.id] = Date() }
             startPolling(person, style: style)
         } catch {
@@ -318,6 +323,14 @@ final class VideoStudio: ObservableObject {
         }
         if (error as? URLError) != nil { return "No internet connection. Videos need the internet to make." }
         return error.localizedDescription
+    }
+
+    static func friendlyStartError(_ raw: String?) -> String {
+        let s = (raw ?? "").lowercased()
+        if s.contains("daily_limit") { return "Daily video limit reached. Try again tomorrow." }
+        if s.contains("402") || s.contains("insufficient credit") { return "The video service is out of credit. Videos will work once it's topped up." }
+        if s.contains("429") { return "The video service is busy. Try again in a minute." }
+        return "This video couldn't start. Tap retry."
     }
 
     static func friendlyJobError(_ raw: String?) -> String {

@@ -151,7 +151,10 @@ struct LessonView: View {
             .id(step.id)
 
             if !studio.hasRequested(person.id, style.id) { makeVideosCard }
-            else if let e = studio.lastError { Text(e).font(FadeFont.caption).foregroundStyle(Theme.warning) }
+            if let e = studio.lastError {
+                Text(e).font(FadeFont.caption).foregroundStyle(Theme.warning)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
 
             stepText
             controls
